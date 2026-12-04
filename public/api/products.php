@@ -16,7 +16,7 @@ function getOne($pdo, $id) {
     $stmt->bindValue(':id', $id);
     $stmt->execute();
     $p = $stmt->fetch();
-    if (!$p) return null;
+    if ($p == false) return null;
     $p['id'] = (int)$p['id'];
     $p['price'] = (float)$p['price'];
     $p['stock'] = (int)$p['stock'];
